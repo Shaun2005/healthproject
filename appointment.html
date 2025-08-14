@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <style>
+        body {
+            background-color: aquamarine;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #007777;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+        }
+        main {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        button {
+            background-color: #007777;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #005555;
+        }
+        #confirmation {
+            margin-top: 20px;
+            background: #e0f7fa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>Book Appointment</header>
+
+<main>
+    <h2>Book an Appointment</h2>
+
+    <label for="hospital">Select Nearest Hospital:</label>
+    <select id="hospital">
+        <option value="">-- Choose a hospital --</option>
+        <option value="City Hospital">City Hospital</option>
+        <option value="Green Valley Clinic">Green Valley Clinic</option>
+        <option value="Sunrise Medical Center">Sunrise Medical Center</option>
+    </select>
+
+    <label for="date">Select Date:</label>
+    <input type="date" id="date">
+
+    <label for="time">Select Time:</label>
+    <input type="time" id="time">
+
+    <button onclick="confirmAppointment()">Confirm Appointment</button>
+
+    <div id="confirmation"></div>
+</main>
+
+<script>
+function confirmAppointment() {
+    let hospital = document.getElementById("hospital").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+    let confirmationDiv = document.getElementById("confirmation");
+
+    if (!hospital || !date || !time) {
+        confirmationDiv.innerHTML = "<b style='color:red;'>Please fill in all details.</b>";
+        return;
+    }
+
+    confirmationDiv.innerHTML = `
+        <b>Appointment Confirmed!</b><br>
+        Hospital: ${hospital}<br>
+        Date: ${date}<br>
+        Time: ${time}<br>
+        Please arrive 15 minutes earlier.
+    `;
+}
+</script>
+
+</body>
+</html>

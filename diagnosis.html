@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symptom Diagnosis</title>
+    <style>
+        body {
+            background-color: aquamarine;
+            font-family: Arial, sans-serif;
+        }
+        nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        nav a {
+            margin: 15px;
+            text-decoration: none;
+            color: white;
+            background: teal;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        nav a:hover {
+            background: darkcyan;
+        }
+        .container {
+            background: white;
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: teal;
+            color: white;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: darkcyan;
+        }
+    </style>
+    <script>
+        function diagnose() {
+            let symptoms = document.querySelectorAll('input[name="symptom"]:checked');
+            let feedback = "";
+
+            if (symptoms.length === 0) {
+                feedback = "Please select at least one symptom.";
+            } else {
+                let symptomList = [];
+                symptoms.forEach((symptom) => {
+                    symptomList.push(symptom.value);
+                });
+
+                // Simple feedback logic
+                if (symptomList.includes("Cold") && symptomList.includes("Cough")) {
+                    feedback = "You might have a common cold. Drink warm fluids, rest, and see a doctor if symptoms persist.";
+                } else if (symptomList.includes("Fever")) {
+                    feedback = "Fever can be a sign of infection. Stay hydrated and seek medical attention if it lasts more than 2 days.";
+                } else {
+                    feedback = "Your symptoms are noted. Please consult a doctor for a full diagnosis.";
+                }
+            }
+
+            document.getElementById("result").innerText = feedback;
+        }
+    </script>
+</head>
+<body>
+    <h1 style="text-align:center;">Symptom Diagnosis</h1>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="chat.html">Chat with Doctor</a>
+        <a href="diagnosis.html">Diagnosis</a>
+    </nav>
+
+    <div class="container">
+        <h2>Select your symptoms:</h2>
+        <label><input type="checkbox" name="symptom" value="Cold"> Cold</label><br>
+        <label><input type="checkbox" name="symptom" value="Cough"> Cough</label><br>
+        <label><input type="checkbox" name="symptom" value="Fever"> Fever</label><br>
+        <label><input type="checkbox" name="symptom" value="Headache"> Headache</label><br>
+        <label><input type="checkbox" name="symptom" value="Sore Throat"> Sore Throat</label><br>
+
+        <button onclick="diagnose()">OK</button>
+        <p id="result" style="margin-top:20px; font-weight:bold; color:darkblue;"></p>
+    </div>
+</body>
+</html>
